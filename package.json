@@ -1,0 +1,83 @@
+{
+  "name": "electron-print-preview-dialog",
+  "version": "0.1.0",
+  "description": "Chrome-style print preview dialog for Electron on Windows. What you see is what gets printed, including thermal receipt rolls.",
+  "license": "MIT",
+  "author": "Alvaro Reyes",
+  "keywords": [
+    "electron",
+    "print",
+    "print-preview",
+    "printing",
+    "printer",
+    "pdf",
+    "thermal-printer",
+    "receipt",
+    "pos",
+    "angular",
+    "react",
+    "vue",
+    "windows"
+  ],
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/client/index.cjs",
+  "module": "./dist/client/index.mjs",
+  "types": "./dist/types/client/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/client/index.d.ts",
+      "import": "./dist/client/index.mjs",
+      "require": "./dist/client/index.cjs"
+    },
+    "./main": {
+      "types": "./dist/types/main/index.d.ts",
+      "default": "./dist/main/index.cjs"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "main": [
+        "./dist/types/main/index.d.ts"
+      ]
+    }
+  },
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test test/unit.test.mjs && node scripts/e2e.mjs",
+    "test:unit": "node --test test/unit.test.mjs",
+    "test:e2e": "node scripts/e2e.mjs",
+    "example": "npm run build && electron examples/basic/main.cjs",
+    "prepublishOnly": "npm run typecheck && npm test"
+  },
+  "peerDependencies": {
+    "electron": ">=34"
+  },
+  "peerDependenciesMeta": {
+    "electron": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "electron": "^45.8.3",
+    "electron-34": "npm:electron@^34.5.7",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.1.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KiritsuguReyes/electron-print-preview-dialog.git"
+  },
+  "homepage": "https://github.com/KiritsuguReyes/electron-print-preview-dialog#readme",
+  "bugs": {
+    "url": "https://github.com/KiritsuguReyes/electron-print-preview-dialog/issues"
+  }
+}

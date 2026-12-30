@@ -1,0 +1,26 @@
+{
+  "name": "angular-electron-print-preview-example",
+  "version": "0.0.0",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "build": "ng build --base-href ./",
+    "start": "npm run build && electron ."
+  },
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "electron-print-preview-dialog": "file:../..",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.34",
+    "@angular/cli": "^21.2.34",
+    "@angular/compiler-cli": "^21.2.0",
+    "electron": "^45.8.3",
+    "typescript": "~5.9.2"
+  }
+}

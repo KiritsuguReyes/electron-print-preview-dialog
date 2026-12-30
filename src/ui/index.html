@@ -1,0 +1,116 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; frame-src file:" />
+  <link rel="stylesheet" href="dialog.css" />
+</head>
+<body>
+  <main class="preview">
+    <iframe id="viewer"></iframe>
+    <div id="loading" class="overlay loading">
+      <div class="spinner"></div>
+      <span data-text="loading"></span>
+    </div>
+    <div id="previewError" class="overlay preview-error" role="alert" hidden></div>
+  </main>
+
+  <aside class="panel">
+    <header>
+      <h1 data-text="heading"></h1>
+      <span id="sheetCount" class="hint"></span>
+    </header>
+
+    <div class="fields">
+      <div class="field">
+        <label for="destination" data-text="destination"></label>
+        <select id="destination"></select>
+      </div>
+
+      <div class="field">
+        <label for="pages" data-text="pages"></label>
+        <select id="pages">
+          <option value="all" data-text="pagesAll"></option>
+          <option value="custom" data-text="pagesCustom"></option>
+        </select>
+        <input id="pageRange" type="text" hidden />
+        <small id="pageRangeError" class="error" data-text="pagesInvalid" hidden></small>
+      </div>
+
+      <div class="field" data-printer-only>
+        <label for="copies" data-text="copies"></label>
+        <input id="copies" type="number" min="1" max="999" value="1" />
+      </div>
+
+      <div class="field" data-printer-only>
+        <label for="color" data-text="color"></label>
+        <select id="color">
+          <option value="color" data-text="colorColor"></option>
+          <option value="grayscale" data-text="colorGrayscale"></option>
+        </select>
+      </div>
+
+      <details>
+        <summary>
+          <span data-text="moreSettings"></span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </summary>
+
+        <div class="field">
+          <label for="paper" data-text="paperSize"></label>
+          <select id="paper"></select>
+        </div>
+
+        <div class="field" data-printer-only>
+          <label for="pagesPerSheet" data-text="pagesPerSheet"></label>
+          <select id="pagesPerSheet">
+            <option>1</option>
+            <option>2</option>
+            <option>4</option>
+            <option>6</option>
+            <option>9</option>
+            <option>16</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="margins" data-text="margins"></label>
+          <select id="margins">
+            <option value="default" data-text="marginsDefault"></option>
+            <option value="none" data-text="marginsNone"></option>
+            <option value="minimum" data-text="marginsMinimum"></option>
+            <option value="custom" data-text="marginsCustom"></option>
+          </select>
+          <div id="customMargins" class="margins" hidden>
+            <label><span data-text="marginTop"></span><input id="marginTop" type="number" min="0" max="100" step="0.5" value="0" /></label>
+            <label><span data-text="marginBottom"></span><input id="marginBottom" type="number" min="0" max="100" step="0.5" value="0" /></label>
+            <label><span data-text="marginLeft"></span><input id="marginLeft" type="number" min="0" max="100" step="0.5" value="0" /></label>
+            <label><span data-text="marginRight"></span><input id="marginRight" type="number" min="0" max="100" step="0.5" value="0" /></label>
+            <small class="hint" data-text="millimeters"></small>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="scale" data-text="scale"></label>
+          <select id="scale">
+            <option value="default" data-text="scaleDefault"></option>
+            <option value="custom" data-text="scaleCustom"></option>
+          </select>
+          <input id="scaleValue" type="number" min="10" max="200" value="100" hidden />
+        </div>
+      </details>
+    </div>
+
+    <div id="actionError" class="action-error" role="alert" hidden></div>
+
+    <footer>
+      <button id="confirm" class="primary" type="button" disabled></button>
+      <button id="cancel" type="button" data-text="cancel"></button>
+    </footer>
+  </aside>
+
+  <script src="dialog.js"></script>
+</body>
+</html>
