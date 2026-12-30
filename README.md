@@ -4,7 +4,9 @@ A Chrome-style print preview for Electron apps on Windows. `window.print()` in E
 
 > **Windows only.** macOS and Linux are not supported.
 
-![The print preview dialog showing an invoice](docs/preview.png)
+![Previewing an invoice, changing its margins and scale, and printing a receipt](docs/demo.gif)
+
+**[Download the demo for Windows](https://github.com/KiritsuguReyes/electron-print-preview-dialog/releases/download/v0.1.0/print-preview-demo.exe)** to try it with your own printers. It needs no installation. The file is not signed, so Windows may show an "unknown publisher" warning.
 
 - **The preview is the print job.** Both come from the same hidden page with the same paper, margins and scale, so lines and pages break in the same place.
 - **Receipt rolls.** 58 mm and 80 mm rolls get a page as long as the content.
@@ -51,7 +53,7 @@ if (printPreview.isAvailable()) {
 }
 ```
 
-There is a complete Angular app in [`examples/angular`](examples/angular).
+The demo is a complete Angular app. Its source is in [`examples/angular`](examples/angular), and `npm install && npm start` runs it.
 
 ## API
 

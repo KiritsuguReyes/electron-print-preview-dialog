@@ -5,11 +5,12 @@ import { INVOICE, RECEIPT } from './documents';
 @Component({
   selector: 'app-root',
   template: `
-    <h1>Print preview example</h1>
+    <h1>Print preview demo</h1>
     @if (available) {
+      <p>Pick a document. Nothing is printed until you confirm.</p>
       <button type="button" (click)="printInvoice()">Print invoice</button>
       <button type="button" (click)="printReceipt()">Print receipt</button>
-      <p aria-live="polite">{{ status() }}</p>
+      <p class="status" aria-live="polite">{{ status() }}</p>
     } @else {
       <p>Open this page inside Electron to use the print preview.</p>
     }
@@ -29,6 +30,6 @@ export class App {
 
   private async print(request: PrintPreviewRequest): Promise<void> {
     const result = await printPreview.open(request);
-    this.status.set(result.error ? `${result.status}: ${result.error}` : result.status);
+    this.status.set(`Result: ${result.error ?? result.status}`);
   }
 }
